@@ -15,9 +15,9 @@ export const create = mutation({
         await ctx.db.insert("projects", {
             name: args.name,
             ownerId: identity?.subject,
-        })
+        });
     }
-})
+});
 
 export const get = query({
     args: {},
@@ -30,4 +30,4 @@ export const get = query({
 
         return await ctx.db.query("projects").withIndex("byOwner", (q) => q.eq("ownerId", identity.subject)).collect();
     }
-})
+});
