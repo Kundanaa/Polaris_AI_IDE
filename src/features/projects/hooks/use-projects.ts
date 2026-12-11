@@ -33,15 +33,15 @@ export const useCreateProject = () => {
     });
 }
 
-export const useRenameProject = (projectId: Id<"projects">) => {
+export const useRenameProject = () => {
     // const { userId } = useAuth();
     return useMutation(api.projects.rename).withOptimisticUpdate((localStore, args) => {
         const existingProject = localStore.getQuery(api.projects.getbyId, {
-            id: projectId,
+            id: args.id,
         });
         if (existingProject !== undefined && existingProject !== null) {
 
-            localStore.setQuery(api.projects.getbyId, { id: projectId, }, {
+            localStore.setQuery(api.projects.getbyId, { id: args.id, }, {
                 ...existingProject,
                 name: args.name,
                 updatedAt: Date.now(),
