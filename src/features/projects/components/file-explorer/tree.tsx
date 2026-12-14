@@ -9,6 +9,7 @@ import { Doc, Id } from "../../../../../convex/_generated/dataModel";
 import { useState } from "react";
 import { TreeItemWrapper } from "./tree-item-wrapper";
 import { RenameInput } from "./rename-input";
+import { useEditor } from "@/features/editor/hooks/use-editor";
 
 export const Tree = ({
     item,
@@ -27,6 +28,8 @@ export const Tree = ({
     const deleteFile = useDeleteFile();
     const createFile = useCreateFile();
     const createFolder = useCreateFolder();
+
+    const { openFile, closeTab, activeTabId } = useEditor(projectId);
 
     const folderRender = useFolderContents({
         projectId,
@@ -67,6 +70,7 @@ export const Tree = ({
 
     if (item.type === "file") {
         const fileName = item.name;
+        const isActive = activeTabId === item._id;
         if (isRenaming) {
             return (
                 <RenameInput
@@ -79,13 +83,13 @@ export const Tree = ({
         }
         return (
             <TreeItemWrapper
-                item={item} level={level} isActive={false}
-                onClick={() => { }}
-                onDoubleClick={() => { }}
+                item={item} level={level} isActive={isActive}
+                onClick={() => openFile(item._id, { pinned: false })}
+                onDoubleClick={() => openFile(item._id, { pinned: true })}
                 onRename={() => setIsRenaming(true)}
                 onDelete={() => {
-                    // TODO: close tab
-                    deleteFile({ id: item._id })
+                    closeTab(item._id);
+                    deleteFile({ id: item._id });
                 }}>
                 <FileIcon fileName={fileName} autoAssign className="size-4" />
                 <span className="truncate text-sm">{fileName}</span>
@@ -144,7 +148,6 @@ export const Tree = ({
                 onDoubleClick={() => { }}
                 onRename={() => setIsRenaming(true)}
                 onDelete={() => {
-                    // TODO: Close Tab
                     deleteFile({ id: item._id })
                 }}
                 onCreateFile={() => startCreating("file")}
