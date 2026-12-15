@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Inter, IBM_Plex_Mono } from "next/font/google";
-import { Suspense } from 'react'
+// @ts-expect-error Next.js processes global CSS imports at build time.
 import "./globals.css";
+import { Suspense } from 'react'
 import { ThemeProvider } from "@/components/theme-provider";
 import { dark } from "@clerk/themes";
 import { ConvexClientProvider } from "@/app/ConvexClientProvider";
 import { Providers } from "@/components/providers";
 import { Authenticated } from "convex/react";
+import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -38,9 +40,8 @@ export default function RootLayout({
 
 
         <Providers>
-
           {children}
-
+          <Toaster />
         </Providers>
 
       </body>
