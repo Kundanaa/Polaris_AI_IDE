@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 // @ts-expect-error Next.js processes global CSS imports at build time.
+import "allotment/dist/style.css";
+// @ts-expect-error Next.js processes global CSS imports at build time.
 import "./globals.css";
 import { Suspense } from 'react'
 import { ThemeProvider } from "@/components/theme-provider";

@@ -3,7 +3,9 @@
 import { Allotment } from "allotment";
 import { Id } from "../../../../convex/_generated/dataModel";
 import { Navbar } from "./navbar";
+// @ts-expect-error CSS is processed by the bundler and has no TypeScript declarations.
 import "allotment/dist/style.css";
+import { ConversationSidebar } from "@/features/conversations/components/conversation-sidebar";
 
 const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 800;
@@ -23,9 +25,7 @@ export const ProjectIdLayout = ({
             <div className="flex-1 flex overflow-hidden">
                 <Allotment className="flex-1" defaultSizes={[DEFAULT_CONVERSATION_SIDEBAR_WIDTH, DEFAULT_MAIN_SIZE]}>
                     <Allotment.Pane snap minSize={MIN_SIDEBAR_WIDTH} maxSize={MAX_SIDEBAR_WIDTH} preferredSize={DEFAULT_CONVERSATION_SIDEBAR_WIDTH}>
-                        <div>
-                            Conversation Sidebar
-                        </div>
+                        <ConversationSidebar projectId={projectId} />
                     </Allotment.Pane>
                     <Allotment.Pane>
                         {children}
