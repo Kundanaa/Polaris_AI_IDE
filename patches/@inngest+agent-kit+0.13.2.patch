@@ -1,0 +1,68 @@
+diff --git a/node_modules/@inngest/agent-kit/dist/chunk-BSWKEFTT.js b/node_modules/@inngest/agent-kit/dist/chunk-BSWKEFTT.js
+index 50538d4..b2af09c 100644
+--- a/node_modules/@inngest/agent-kit/dist/chunk-BSWKEFTT.js
++++ b/node_modules/@inngest/agent-kit/dist/chunk-BSWKEFTT.js
+@@ -667,7 +667,8 @@ var responseParser4 = (input) => {
+               name: content.functionCall.name,
+               input: content.functionCall.args,
+               type: "tool",
+-              id: content.functionCall.name
++              id: content.functionCall.name,
++              thoughtSignature: content.thoughtSignature ?? content.thought_signature
+             }
+           ]
+         });
+@@ -711,7 +712,8 @@ var messageToContent = (m) => {
+                 functionCall: {
+                   name: m.tools[0].name,
+                   args: m.tools[0].input
+-                }
++                },
++                thoughtSignature: m.tools[0].thoughtSignature ?? "skip_thought_signature_validator"
+               }
+             ]
+           };
+@@ -735,7 +737,8 @@ var messageToContent = (m) => {
+                 functionCall: {
+                   name: m.tools[0].name,
+                   args: m.tools[0].input
+-                }
++                },
++                thoughtSignature: m.tools[0].thoughtSignature ?? "skip_thought_signature_validator"
+               }
+             ]
+           };
+diff --git a/node_modules/@inngest/agent-kit/dist/index.cjs b/node_modules/@inngest/agent-kit/dist/index.cjs
+index 2ecaa90..f985c05 100644
+--- a/node_modules/@inngest/agent-kit/dist/index.cjs
++++ b/node_modules/@inngest/agent-kit/dist/index.cjs
+@@ -1485,7 +1485,8 @@ var responseParser4 = (input) => {
+               name: content.functionCall.name,
+               input: content.functionCall.args,
+               type: "tool",
+-              id: content.functionCall.name
++              id: content.functionCall.name,
++              thoughtSignature: content.thoughtSignature ?? content.thought_signature
+             }
+           ]
+         });
+@@ -1529,7 +1530,8 @@ var messageToContent = (m) => {
+                 functionCall: {
+                   name: m.tools[0].name,
+                   args: m.tools[0].input
+-                }
++                },
++                thoughtSignature: m.tools[0].thoughtSignature ?? "skip_thought_signature_validator"
+               }
+             ]
+           };
+@@ -1553,7 +1555,8 @@ var messageToContent = (m) => {
+                 functionCall: {
+                   name: m.tools[0].name,
+                   args: m.tools[0].input
+-                }
++                },
++                thoughtSignature: m.tools[0].thoughtSignature ?? "skip_thought_signature_validator"
+               }
+             ]
+           };
