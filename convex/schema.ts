@@ -10,6 +10,10 @@ export default defineSchema({
         exportStatus: v.optional(v.union(v.literal("exporting"), v.literal("failed"), v.literal("completed"),
             v.literal("cancelled"),)),
         exportRepoUrl: v.optional(v.string()),
+        settings: v.optional(v.object({
+            installCommand: v.optional(v.string()),
+            devCommand: v.optional(v.string()),
+        })),
     }).index("byOwner", ["ownerId"]),
 
     files: defineTable({
