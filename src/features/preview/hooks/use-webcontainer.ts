@@ -10,6 +10,38 @@ import { useFiles } from "@/features/projects/hooks/use-files";
 let webcontainerInstance: WebContainer | null = null;
 let bootPromise: Promise<WebContainer> | null = null;
 
+// Helper to write binary files from Convex Storage into WebContainer
+const writeBinaryFiles = async (
+    container: WebContainer,
+    files: NonNullable<ReturnType<typeof useFiles>>
+) => {
+    const filesMap = new Map(files.map((f) => [f._id, f]));
+    const binaryFiles = files.filter(
+        (f) => f.type === "file" && f.storageId && f.url
+    );
+
+    await Promise.all(
+        binaryFiles.map(async (file) => {
+            try {
+                const response = await fetch(file.url!);
+                const buffer = await response.arrayBuffer();
+                const filePath = getFilePath(file, filesMap);
+
+                // Ensure parent folder (e.g. "src/assets") exists before writing
+                const dir = filePath.split("/").slice(0, -1).join("/");
+                if (dir) {
+                    await container.fs.mkdir(dir, { recursive: true });
+                }
+
+                await container.fs.writeFile(filePath, new Uint8Array(buffer));
+            } catch (err) {
+                console.error(`Failed to mount binary file ${file.name}:`, err);
+            }
+        })
+    );
+};
+
+
 const getWebContainer = async (): Promise<WebContainer> => {
     if (webcontainerInstance) {
         return webcontainerInstance;
@@ -73,6 +105,7 @@ export const useWebContainer = ({
 
                 const fileTree = buildFileTree(files);
                 await container.mount(fileTree);
+                await writeBinaryFiles(container, files);
 
                 container.on("server-ready", (_port, url) => {
                     setPreviewUrl(url);
@@ -125,6 +158,7 @@ export const useWebContainer = ({
             const filePath = getFilePath(file, filesMap);
             container.fs.writeFile(filePath, file.content);
         }
+        writeBinaryFiles(container, files);
     }, [files, status]);
 
     useEffect(() => {

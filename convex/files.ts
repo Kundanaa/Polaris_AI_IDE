@@ -22,7 +22,17 @@ export const getFiles = query({
             throw new Error("Unauthorized to access this project");
         }
 
-        return ctx.db.query("files").withIndex("by_project", (q) => q.eq("projectId", args.projectId)).collect();
+        const files = await ctx.db
+            .query("files")
+            .withIndex("by_project", (q) => q.eq("projectId", args.projectId))
+            .collect();
+
+        return Promise.all(
+            files.map(async (file) => ({
+                ...file,
+                url: file.storageId ? await ctx.storage.getUrl(file.storageId) : null,
+            }))
+        );
     },
 });
 
@@ -50,7 +60,10 @@ export const getFile = query({
             throw new Error("Unauthorized to access this project");
         }
 
-        return file;
+        return {
+            ...file,
+            url: file.storageId ? await ctx.storage.getUrl(file.storageId) : null,
+        };
     },
 });
 
